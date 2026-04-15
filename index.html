@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<style>
+body{
+  margin:0;
+  font-family:sans-serif;
+  text-align:center;
+  overflow:hidden;
+
+  background: linear-gradient(
+    45deg,
+    #ff9a9e,
+    #ff758c,
+    #ff9a9e,
+    #fecfef,
+    #fcb69f,
+    #ff9a9e
+  );
+  
+  background-size:400% 400%;
+  animation:bg 10s infinite;
+}
+  @keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+  }
+  /* LOCK SCREEN */
+#lockScreen{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  
+  #lockScreen.blur{
+  filter: blur(6px);
+  opacity: 0.5;
+  }
+
+  background: linear-gradient(135deg, #ff9ec4, #ff6fa5, #ffc1e3);
+  background-size: 200% 200%;
+  animation: bgMove 6s ease infinite;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  z-index:9999;
+  font-family:sans-serif;
+}
+
+#lockScreen h2{
+  color:white;
+  font-size:28px;
+  text-shadow: 0 0 10px rgba(255,255,255,0.7);
+}
+
+#lockScreen input{
+  padding:14px;
+  border-radius:25px;
+  border:none;
+  margin:15px;
+  outline:none;
+  width:200px;
+  text-align:center;
+  background: rgba(255,255,255,0.8);
+}
+
+#lockScreen button{
+  padding:14px 30px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff4da6,#ff1a8c);
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 4px 15px rgba(255,0,100,0.3);
+}
+
+#lockScreen button:hover{
+  transform:scale(1.07);
+}
+
+#error{
+  color:white;
+}
+
+/* SHAKE */
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-5px);}
+  50%{transform:translateX(5px);}
+  75%{transform:translateX(-5px);}
+  100%{transform:translateX(0);}
+}
+
+.shake{
+  animation:shake 0.3s;
+}
+
+/* HEARTS BACKGROUND */
+#hearts{
+  position:absolute;
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+  overflow:hidden;
+  z-index:-1;
+}
+  @keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+  }
+
+
+@keyframes floatUp{
+  0%{
+    transform:translateY(100vh);
+    opacity:0;
+  }
+  50%{
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-10vh);
+    opacity:0;
+  }
+}
+
+@keyframes bg{
+  0%{background-position:0%}
+  50%{background-position:100%}
+  100%{background-position:0%}
+}
+
+.screen{display:none;}
+.active{display:block;}
+
+
+  input:focus{
+  outline: none;
+  box-shadow: 0 0 10px rgba(255, 0, 120, 0.6);
+  }
+
+/* floating names */
+.name{
+  position:absolute;
+  color:white;
+  animation:floatName 6s linear infinite;
+}
+@keyframes floatName{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
+}
+
+/* hearts */
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:fly 5s linear infinite;
+}
+@keyframes fly{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);}
+}
+
+/* cake glow */
+.cut{
+  transform:scale(1.2);
+  filter:drop-shadow(0 0 20px pink);
+}
+
+/* fireworks */
+.fire {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #ff69b4;
+  border-radius: 50%;
+}
+
+@keyframes float{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-8px); }
+}
+  /* BUTTON (clean + glow) */
+button{
+  padding:12px 20px;
+  margin:10px;
+  border:none;
+  border-radius:15px;
+
+  background: linear-gradient(45deg, #ff4d88, #ff1a75);
+  color:white;
+  font-size:16px;
+
+  box-shadow: 0 4px 15px rgba(255, 0, 100, 0.4);
+
+  transition: all 0.25s ease;
+}
+
+/* tap effect */
+button:active{
+  transform: scale(0.92);
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.9);
+}
+
+/* hover glow */
+button:hover{
+  transform: scale(1.05);
+  box-shadow: 0 0 18px rgba(255, 105, 180, 0.7);
+}
+
+/* input focus */
+input:focus{
+  outline:none;
+  box-shadow:0 0 10px rgba(255, 0, 120, 0.6);
+}
+
+/* glass box */
+.glassBox{
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.3);
+  padding:30px;
+  border-radius:20px;
+  backdrop-filter: blur(10px);
+  text-align:center;
+}
+
+/* SUCCESS MESSAGE */
+#successMsg{
+  display:none;
+  opacity:0;
+  transform: scale(0.6);
+  transition: all 0.6s ease;
+}
+
+#successMsg.show{
+  opacity:1;
+  transform: scale(1);
+}
+
+#msgBox{
+  background:rgba(255,255,255,0.15);
+  padding:25px 40px;
+  border-radius:20px;
+  backdrop-filter: blur(10px);
+  text-align:center;
+  font-size:22px;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+<div id="lockScreen">
+
+  <div class="glassBox">
+
+    <h2>Enter Password &#128150;</h2>
+
+    <input type="password" id="passInput" placeholder="Type here...">
+
+    <button onclick="checkPass()">Unlock &#128274;</button>
+
+    <p id="error"></p>
+
+    <p id="hint" style="display:none;">
+      What do you call me? &#128150;
+    </p>
+
+  </div>
+
+</div>
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.body.addEventListener("click", function(){
+  document.getElementById("bgMusic").play();
+});
+</script>
+
+<!-- SUCCESS MESSAGE -->
+<div id="successMsg" style="
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+justify-content:center;
+align-items:center;
+background:rgba(0,0,0,0.4);
+z-index:10000;
+display:none;
+">
+  <div id="msgBox">Aww… you did it, mera baccha 🥺💖</div>
+</div>
+
+<!-- START -->
+<div id="start" class="screen active">
+  <h2>&#128140; I have something for you</h2>
+  <button onclick="startGame()">Tap to open</button>
+</div>
+
+<!-- GAME -->
+<div id="game" class="screen">
+  <h2>Do you love me? &#129392;</h2>
+  <button onclick="yesClick()">Yes &#10084;&#65039;</button>
+  <button id="noBtn" onclick="noClick()">No &#128540;</button>
+  <p id="noText"></p>
+</div>
+
+<!-- LOVE -->
+<div id="love" class="screen">
+  <h2 id="loveText"></h2>
+  <button onclick="goCake()">Let's cut cake &#127874;</button>
+</div>
+
+<!-- CAKE -->
+<div id="cake" class="screen"></div>
+
+<!-- COUNTDOWN -->
+<div id="countdown" class="screen">
+  <h2>&#9203; Countdown for your special day</h2>
+  <h1 id="timer"></h1>
+  <button onclick="goFinal()">Tap to Continue &#128522;</button>
+  <p id="countMsg" style="font-size:18px; margin-top:15px;"></p>
+</div>
+
+<!-- FINAL -->
+<div id="final" class="screen">
+  <h2 id="lastMessage"></h2>
+  <button onclick="surprise()">Click for surprise &#127873;</button>
+</div>
+
+<script>
+
+/* screen switch */
+function show(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+/* music */
+function playMusic(){
+  document.getElementById("bgMusic").play();
+}
+
+/* start */
+function startGame(){
+  show("game");
+  playMusic();
+}
+
+/* NO button */
+function noClick(){
+  let btn=document.getElementById("noBtn");
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*300+"px";
+  btn.style.top=Math.random()*500+"px";
+  document.getElementById("noText").innerHTML="No is not allowed &#128540;";
+  document.body.style.transform="translateX(5px)";
+  setTimeout(()=>{document.body.style.transform="translateX(0px)";},100);
+}
+
+/* YES */
+function yesClick(){
+  show("love");
+  typeLove();
+  startHearts();   // ❤️ hearts start here
+  startFireworks(); // 🎇 better fireworks
+}
+
+/* typing love */
+function typeLove(){
+  let t="I knew you love me 🥰";
+  let i=0;
+  let el=document.getElementById("loveText");
+  el.innerHTML="";
+  function type(){
+    if(i<t.length){
+      el.innerHTML+=t.charAt(i);
+      i++;
+      setTimeout(type,50);
+    }
+  }
+  type();
+}
+
+/* cake */
+function goCake(){
+  show("cake");
+  let area=document.getElementById("cake");
+
+  area.innerHTML=`
+    <h2>&#127874; Let's cut the cake</h2>
+    <div id="cakeEmoji" style="font-size:100px;">&#127874;</div>
+    <div id="knife" style="font-size:50px; position:relative;">&#128298;</div>
+    <button onclick="cutCake()">Cut the Cake</button>
+  `;
+}
+
+function cutCake(){
+  let knife=document.getElementById("knife");
+  let cake=document.getElementById("cakeEmoji");
+
+  // knife animation
+  knife.style.transition="1s";
+  knife.style.transform="translateY(40px) rotate(40deg)";
+
+  // cake reaction
+  setTimeout(()=>{
+    cake.classList.add("cut");
+  },400);
+
+  // next page
+  setTimeout(()=>{
+    show("countdown");
+    startCountdown();
+  },1200);
+}
+
+/* countdown (SET DATE HERE) */
+function startCountdown(){
+  showCountMessage();
+  let countDate=new Date("May 30, 2026 00:00:00").getTime();
+
+  let x=setInterval(()=>{
+    let now=new Date().getTime();
+    let d=countDate-now;
+
+    let days=Math.floor(d/(1000*60*60*24));
+    let h=Math.floor((d%(1000*60*60*24))/(1000*60*60));
+    let m=Math.floor((d%(1000*60*60))/(1000*60));
+    let s=Math.floor((d%(1000*60))/1000);
+
+    document.getElementById("timer").innerHTML=
+    days+"d "+h+"h "+m+"m "+s+"s";
+
+    if(d<0){
+      clearInterval(x);
+      document.getElementById("timer").innerHTML="&#127881; It's your day!";
+    }
+  },1000);
+}
+
+/* final */
+function goFinal(){
+  show("final");
+  showFinal();
+}
+  
+
+function showFinal(){
+  let msg=document.getElementById("lastMessage");
+  msg.innerHTML="";
+  let text="mujhe na perfect words bolna nhi aata...par tumhare liye jo feel karta hu woh bilkul real h ❤️tumahri chhoti si smile bhi mera pura din happy bana deti hai ☺️ pata nhi kyu...par tum mere liye bahut special ho 💗 bas mai tumhe aise hi haste hue dekhna chahta hu... happy birthday in advance madam jii 🥰";
+  let i=0;
+  function type(){
+    if(i<text.length){
+      msg.innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(type,40);
+    }
+  }
+  type();
+}
+
+/* surprise */
+function surprise(){
+  alert("You are very special to me I love you so much 💗❤️");
+}
+
+function startHearts(){
+  setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="&#10084;&#65039;";
+    h.style.left=Math.random()*100+"%";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+  },400);
+}
+
+function startFireworks(){
+  setInterval(()=>{
+    for(let i=0;i<15;i++){
+      let f=document.createElement("div");
+      const colors = ["#ff69b4", "#ffffff", "#ffd1dc"];
+f.style.background = colors[Math.floor(Math.random() * colors.length)];
+      f.className="fire";
+      
+      let x=Math.random()*window.innerWidth;
+      let y=Math.random()*window.innerHeight;
+
+      f.style.left=x+"px";
+      f.style.top=y+"px";
+
+      let angle=Math.random()*360;
+      let distance=Math.random()*80;
+
+      f.animate([
+        {transform:"translate(0,0)", opacity:1},
+        {transform:`translate(${Math.cos(angle)*distance}px, ${Math.sin(angle)*distance}px)`, opacity:0}
+      ],{
+        duration:800
+      });
+
+      document.body.appendChild(f);
+      setTimeout(()=>f.remove(),800);
+    }
+  },600);
+}
+function showCountMessage(){
+  let text="happy Birthday in advance mera baccha ❤️";
+  let i=0;
+
+  let el=document.getElementById("countMsg");
+  el.innerHTML="";
+
+  function type(){
+    if(i < text.length){
+      el.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(type,50);
+    }
+  }
+
+  type();
+}
+let attempts = 0;
+
+function checkPass(){
+  let pass = document.getElementById("passInput").value.trim().toLowerCase();
+
+  if(pass === "merabaccha"){
+    attempts = 0;
+
+    let lock = document.getElementById("lockScreen");
+    let msg = document.getElementById("successMsg");
+
+    msg.style.display = "flex";
+
+    setTimeout(()=>{
+      msg.classList.add("show");
+    },10);
+
+    setTimeout(()=>{
+      msg.classList.remove("show");
+
+      setTimeout(()=>{
+        msg.style.display = "none";
+
+        lock.style.transition = "opacity 0.6s";
+        lock.style.opacity = "0";
+
+        setTimeout(()=>{
+          lock.style.display = "none";
+        },600);
+
+      },600);
+
+    },1800);
+
+  } else {
+
+    let lock = document.getElementById("lockScreen");
+
+    attempts++;
+
+    document.getElementById("error").innerText = "Wrong password 😢";
+
+    // clear input
+    document.getElementById("passInput").value = "";
+
+    // vibration
+    if(navigator.vibrate){
+      navigator.vibrate(200);
+    }
+
+    // shake
+    lock.classList.add("shake");
+
+    setTimeout(()=>{
+      lock.classList.remove("shake");
+    },300);
+
+    // hint after 3 attempts
+    if(attempts >= 3){
+      let hint = document.getElementById("hint");
+      if(hint){
+        hint.style.display = "block";
+      }
+    }
+  }
+      }
+</script>
+
+</body>
+</html>
